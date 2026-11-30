@@ -246,6 +246,21 @@ $("save").addEventListener("click", () => {
 });
 $("resetTpl").addEventListener("click", () => { $("f-subj").value = DEF_SUBJ; $("f-body").value = DEF_BODY; toast("Modèle par défaut remis — pensez à enregistrer"); });
 $("f-rem").addEventListener("input", render);
+// Lien de rechargement : en mode appli (écran d'accueil), forcer l'ouverture dans le vrai navigateur
+document.querySelector(".reload").addEventListener("click", e => {
+  const url = e.currentTarget.href;
+  const standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  if(!standalone) return; // dans le navigateur : nouvel onglet normal
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  if(ios){ e.preventDefault(); window.location.href = "x-safari-" + url; }
+  else if(android){
+    e.preventDefault();
+    const u = new URL(url);
+    window.location.href = "intent://" + u.host + u.pathname + u.search + "#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+  }
+});
 $("send").addEventListener("click", e => {
   if($("send").getAttribute("aria-disabled") === "true"){ e.preventDefault(); return; }
   toast("Ouverture de votre appli Mail…");
