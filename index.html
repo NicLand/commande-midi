@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commande du midi</title>
+<meta name="theme-color" content="#f2b705">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Commande">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADCklEQVR4Xu3dQWoUURSF4YroLpw4EbILx4IbEFyd4AYEnboLwYkTFyCuwEFBE9RSjnn3Vl6/75sbux6Hv5t0V/rmx8cnG/zJI8fCEePAOMgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHucf5Pxns86fng3/iFbl98eXEq7k562u8bCJyykpOGIdZ/LfmiXS/ILWM+2g+vb5yNF/YdetJSFM5LGOsnvNsGgcz6hhHz8xX03Cq5eNouIZlVZ9t+TiYV+04qqdN6QnXjoOpGQeHCsdRWjwu6s65cBzMzjg442mF2SkHykFOOTijHD2fOaDunJWDM8rB7GrLUVc8dqUnXDsOplY+jtJpL676bMvHUZ2+ZVUvY9taxsGkOsohHsM1ZGPbGm9q2tV9+GARPbPYNZXjovPark/z6fXdDvkLCYk0z2J32jgurOQvTtnExfnj4MEa/Jd9Xn17+WAvdRHvn34YdaXdL0iZiHFwyDgwDnLKgXKQUw6Ug5xyoBzklINDg99buevtu68Ovseb188q/qPB47j7rs/37bbiEfO7gW+23eVpBS9IySkHykFOOVAOcsqBcpBTDg65b4VDg399/k/ub7unznvg+sphFgP1TKTpNYdljNVznh3j6LmS1TScavk4Gq5hWdVnWzuO6kdP6QnXjoOpFY6jdNRc1J1z4TiYnXFwyDgwDnLKgXKQUw6Ug5xyoBzkCsvR84EU6s65cBzMrnYcdaNmV3rCteOofvSLK11G0zc1VV/DmhpOtbwcDfVbUMMyTvimprpPpiyiZxa7vvtWmE7T0wozMg4OGQfGQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+Ug9xMuDn+yy9eUbQAAAABJRU5ErkJggg==">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADCklEQVR4Xu3dQWoUURSF4YroLpw4EbILx4IbEFyd4AYEnboLwYkTFyCuwEFBE9RSjnn3Vl6/75sbux6Hv5t0V/rmx8cnG/zJI8fCEePAOMgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHucf5Pxns86fng3/iFbl98eXEq7k562u8bCJyykpOGIdZ/LfmiXS/ILWM+2g+vb5yNF/YdetJSFM5LGOsnvNsGgcz6hhHz8xX03Cq5eNouIZlVZ9t+TiYV+04qqdN6QnXjoOpGQeHCsdRWjwu6s65cBzMzjg442mF2SkHykFOOTijHD2fOaDunJWDM8rB7GrLUVc8dqUnXDsOplY+jtJpL676bMvHUZ2+ZVUvY9taxsGkOsohHsM1ZGPbGm9q2tV9+GARPbPYNZXjovPark/z6fXdDvkLCYk0z2J32jgurOQvTtnExfnj4MEa/Jd9Xn17+WAvdRHvn34YdaXdL0iZiHFwyDgwDnLKgXKQUw6Ug5xyoBzklINDg99buevtu68Ovseb188q/qPB47j7rs/37bbiEfO7gW+23eVpBS9IySkHykFOOVAOcsqBcpBTDg65b4VDg399/k/ub7unznvg+sphFgP1TKTpNYdljNVznh3j6LmS1TScavk4Gq5hWdVnWzuO6kdP6QnXjoOpFY6jdNRc1J1z4TiYnXFwyDgwDnLKgXKQUw6Ug5xyoBzkCsvR84EU6s65cBzMrnYcdaNmV3rCteOofvSLK11G0zc1VV/DmhpOtbwcDfVbUMMyTvimprpPpiyiZxa7vvtWmE7T0wozMg4OGQfGQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+Ug9xMuDn+yy9eUbQAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, quick, one-thumb use at 11:45
+   IDEA: a deli order ticket you tick and hand over
+   PICTURE: two big drawn choice cards (sandwich / salade), then the ticket
+   COLOUR and TYPE: mustard field, ink black, leaf green + tomato accents; Archivo 800/400
+   LAYOUT: single calm column, max 560px, big tap targets, send button sticky at bottom */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#15130f);--ink:light-dark(#1d1b16,#f4efe3);--mute:light-dark(#6b6457,#a99f8c);
+  --mustard:#f2b705;--leaf:#2f8f46;--tomato:#e2412e;--crust:#c9772b;
+  --card:light-dark(#ffffff,#211e18);--line:light-dark(#e6dfcf,#3a352b);--paper:light-dark(#fffaf0,#1c1914)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,sans-serif;overflow-x:clip}
+header{background:var(--mustard);color:#1d1b16;padding:max(18px,env(safe-area-inset-top)) max(5vw,16px) 22px}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1.05;margin:0}
+.sub{margin:6px 0 0;font-size:16px}
+.ghost{background:#1d1b16;color:#f2b705;border:0;border-radius:999px;padding:0 16px;height:44px;font:600 15px Archivo,sans-serif;cursor:pointer;flex:none}
+main{padding:22px max(5vw,16px) 120px}
+h2{font-size:20px;font-weight:800;margin:26px 0 10px}
+h2:first-child{margin-top:0}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px 10px 14px;font:800 18px Archivo,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.opt svg{width:100%;max-width:150px;height:auto}
+.opt small{font-weight:400;font-size:14px;color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--mustard)}
+.opt:focus-visible,.ghost:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.day{min-height:72px}
+textarea,input{width:100%;font:16px Archivo,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:64px;resize:vertical}
+.ticket{background:var(--paper);border:2px dashed var(--line);border-radius:14px;padding:16px;font-size:15px}
+.ticket .k{color:var(--mute);font-size:13px}
+.ticket pre{white-space:pre-wrap;font:15px/1.5 Archivo,sans-serif;margin:8px 0 0;overflow-wrap:anywhere}
+.warn{background:light-dark(#fff1ee,#3a1d18);border-left:4px solid var(--tomato);padding:10px 12px;border-radius:8px;margin-bottom:12px;font-size:15px}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px) max(12px,env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;font:800 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;padding:0 16px}
+.send{flex:1;background:var(--ink);color:var(--bg)}
+.send[aria-disabled=true]{opacity:.35;pointer-events:none}
+.copy{background:var(--card);color:var(--ink);border:2px solid var(--line);flex:none}
+#settings{display:none}
+#settings.open{display:block}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vars code{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:13px}
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.save{background:var(--leaf);color:#fff}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
+.opt[aria-pressed=true] svg{animation:pop .25s ease-out}
+@keyframes pop{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.opt[aria-pressed=true] svg{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>Commande du midi</h1><button class="ghost" id="toggleSettings" aria-expanded="false">Mes infos</button></div>
+  <p class="sub" id="hello">Deux choix, un mail, c'est commandé.</p>
+</div></header>
+
+<main><div class="wrap">
+
+<section id="settings" aria-label="Mes informations">
+  <h2>Mes infos</h2>
+  <p class="hint">Enregistrées uniquement sur ce téléphone.</p>
+  <label for="f-nom">Nom et prénom</label><input id="f-nom" autocomplete="name">
+  <label for="f-carte">Numéro de carte</label><input id="f-carte" inputmode="numeric" autocomplete="off">
+  <label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel">
+  <label for="f-to">Envoyer à (adresse mail)</label><input id="f-to" type="email" inputmode="email" placeholder="commandes@exemple.fr">
+  <p class="hint">Plusieurs adresses : séparez-les par une virgule.</p>
+  <label for="f-subj">Objet du mail</label><input id="f-subj">
+  <label for="f-body">Texte du mail</label><textarea id="f-body" rows="10"></textarea>
+  <p class="hint">Variables remplacées automatiquement :</p>
+  <div class="vars"><code>{nom}</code><code>{carte}</code><code>{tel}</code><code>{repas}</code><code>{un_repas}</code><code>{jour}</code><code>{date}</code><code>{remarque}</code></div>
+  <div class="row">
+    <button class="btn save" id="save">Enregistrer</button>
+    <button class="btn copy" id="resetTpl">Modèle par défaut</button>
+  </div>
+</section>
+
+<section id="order">
+  <h2>Quoi ?</h2>
+  <div class="choices" id="meals"></div>
+
+  <h2>Pour quand ?</h2>
+  <div class="choices" id="days"></div>
+
+  <h2><label for="f-rem" style="margin:0;font-size:20px;font-weight:800">Une précision ?</label></h2>
+  <textarea id="f-rem" placeholder="Facultatif — ex. sans tomate, poulet…"></textarea>
+
+  <h2>Aperçu du mail</h2>
+  <div id="warn"></div>
+  <div class="ticket" aria-live="polite">
+    <div><span class="k">À :</span> <span id="p-to"></span></div>
+    <div><span class="k">Objet :</span> <span id="p-subj"></span></div>
+    <pre id="p-body"></pre>
+  </div>
+</section>
+
+</div></main>
+
+<div class="bar"><div class="wrap">
+  <a class="btn send" id="send" href="#" target="_top">Envoyer par mail</a>
+  <button class="btn copy" id="copy">Copier</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const DEF_SUBJ = "Commande {repas} – {date}";
+const DEF_BODY = "Bonjour,\n\nJe souhaite commander {un_repas} pour {jour}, {date}.\n{remarque}\nNom : {nom}\nN° de carte : {carte}\nTéléphone : {tel}\n\nMerci beaucoup,\n{nom}";
+
+const SVG_SANDWICH = '<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="80" cy="90" rx="64" ry="6" fill="#000" opacity=".12"/><path d="M18 40 Q80 4 142 40 L142 46 L18 46Z" fill="#c9772b"/><path d="M30 30 Q80 10 130 30" stroke="#e8a55a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M14 48 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 v6 H14Z" fill="#3f9b4f"/><rect x="18" y="56" width="124" height="9" rx="4" fill="#e2412e"/><rect x="20" y="65" width="120" height="7" rx="3" fill="#f2b705"/><rect x="18" y="72" width="124" height="14" rx="7" fill="#b8662a"/></svg>';
+const SVG_SALADE = '<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="80" cy="92" rx="56" ry="6" fill="#000" opacity=".12"/><circle cx="50" cy="44" r="18" fill="#3f9b4f"/><circle cx="76" cy="34" r="20" fill="#2f8f46"/><circle cx="104" cy="42" r="18" fill="#57b265"/><circle cx="62" cy="48" r="9" fill="#e2412e"/><circle cx="96" cy="50" r="8" fill="#e2412e"/><circle cx="82" cy="52" r="6" fill="#f2b705"/><path d="M22 54 H138 Q134 92 80 92 Q26 92 22 54Z" fill="#f4efe3" stroke="#d8ccb2" stroke-width="2"/><path d="M34 62 H126" stroke="#2f8f46" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>';
+
+const MEALS = [
+  {id:"sandwich", label:"Sandwich", un:"un sandwich", svg:SVG_SANDWICH},
+  {id:"salade", label:"Salade", un:"une salade", svg:SVG_SALADE}
+];
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("cmd_"+k); return v === null ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("cmd_"+k, v); }catch(e){} }
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const state = { meal: store.get("meal", ""), day: "today" };
+
+function dateFor(which){
+  const d = new Date(); if(which === "tomorrow") d.setDate(d.getDate()+1);
+  return d;
+}
+const fmtLong = d => d.toLocaleDateString("fr-FR",{weekday:"long", day:"numeric", month:"long"});
+const fmtShort = d => d.toLocaleDateString("fr-FR",{weekday:"short", day:"numeric", month:"short"});
+
+function renderChoices(){
+  $("meals").innerHTML = MEALS.map(m =>
+    `<button class="opt" data-meal="${m.id}" aria-pressed="${state.meal===m.id}">${m.svg}<span>${m.label}</span></button>`).join("");
+  const days = [["today","Aujourd'hui"],["tomorrow","Demain"]];
+  $("days").innerHTML = days.map(([id,lab]) =>
+    `<button class="opt day" data-day="${id}" aria-pressed="${state.day===id}"><span>${lab}</span><small>${esc(fmtShort(dateFor(id)))}</small></button>`).join("");
+}
+
+function profile(){
+  return {
+    nom: store.get("nom",""), carte: store.get("carte",""), tel: store.get("tel",""),
+    to: store.get("to",""), subj: store.get("subj", DEF_SUBJ), body: store.get("body", DEF_BODY)
+  };
+}
+
+function fill(tpl, vars){
+  return tpl.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+}
+
+function build(){
+  const p = profile();
+  const meal = MEALS.find(m => m.id === state.meal);
+  const rem = $("f-rem").value.trim();
+  const vars = {
+    nom: p.nom || "…", carte: p.carte || "…", tel: p.tel || "…",
+    repas: meal ? meal.label.toLowerCase() : "…",
+    un_repas: meal ? meal.un : "…",
+    jour: state.day === "today" ? "aujourd'hui" : "demain",
+    date: fmtLong(dateFor(state.day)),
+    remarque: rem ? "\nRemarque : " + rem + "\n" : ""
+  };
+  const subject = fill(p.subj, vars);
+  const body = fill(p.body, vars).replace(/\n{3,}/g, "\n\n").trim();
+  const missing = [];
+  if(!meal) missing.push("choisissez sandwich ou salade");
+  if(!p.nom || !p.carte || !p.tel) missing.push("complétez « Mes infos » (nom, carte, téléphone)");
+  if(!p.to) missing.push("indiquez l'adresse mail du destinataire dans « Mes infos »");
+  return {p, subject, body, missing};
+}
+
+function render(){
+  const {p, subject, body, missing} = build();
+  $("p-to").textContent = p.to || "— à renseigner —";
+  $("p-subj").textContent = subject;
+  $("p-body").textContent = body;
+  $("warn").innerHTML = missing.length ? `<div class="warn">Pour envoyer : ${missing.map(esc).join(" ; ")}.</div>` : "";
+  const to = p.to.split(",").map(s => s.trim()).filter(Boolean).join(",");
+  const href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.replace(/\n/g, "\r\n"));
+  const send = $("send");
+  send.href = missing.length ? "#" : href;
+  send.setAttribute("aria-disabled", missing.length ? "true" : "false");
+  $("hello").textContent = p.nom ? "Bonjour " + p.nom.split(" ")[0] + ", que prenez-vous ?" : "Deux choix, un mail, c'est commandé.";
+}
+
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 1800);
+}
+
+function loadForm(){
+  const p = profile();
+  $("f-nom").value = p.nom; $("f-carte").value = p.carte; $("f-tel").value = p.tel;
+  $("f-to").value = p.to; $("f-subj").value = p.subj; $("f-body").value = p.body;
+}
+
+function openSettings(open){
+  $("settings").classList.toggle("open", open);
+  $("order").style.display = open ? "none" : "";
+  document.querySelector(".bar").style.display = open ? "none" : "";
+  $("toggleSettings").setAttribute("aria-expanded", open);
+  $("toggleSettings").textContent = open ? "Fermer" : "Mes infos";
+  if(open) loadForm();
+  window.scrollTo(0,0);
+}
+
+document.addEventListener("click", e => {
+  const m = e.target.closest("[data-meal]");
+  if(m){ state.meal = m.dataset.meal; store.set("meal", state.meal); renderChoices(); render(); return; }
+  const d = e.target.closest("[data-day]");
+  if(d){ state.day = d.dataset.day; renderChoices(); render(); }
+});
+
+$("toggleSettings").addEventListener("click", () => openSettings(!$("settings").classList.contains("open")));
+$("save").addEventListener("click", () => {
+  store.set("nom", $("f-nom").value.trim()); store.set("carte", $("f-carte").value.trim());
+  store.set("tel", $("f-tel").value.trim()); store.set("to", $("f-to").value.trim());
+  store.set("subj", $("f-subj").value || DEF_SUBJ); store.set("body", $("f-body").value || DEF_BODY);
+  openSettings(false); render(); toast("Infos enregistrées");
+});
+$("resetTpl").addEventListener("click", () => { $("f-subj").value = DEF_SUBJ; $("f-body").value = DEF_BODY; toast("Modèle par défaut remis — pensez à enregistrer"); });
+$("f-rem").addEventListener("input", render);
+$("send").addEventListener("click", e => {
+  if($("send").getAttribute("aria-disabled") === "true"){ e.preventDefault(); return; }
+  toast("Ouverture de votre appli Mail…");
+});
+$("copy").addEventListener("click", async () => {
+  const {p, subject, body} = build();
+  const txt = "À : " + p.to + "\nObjet : " + subject + "\n\n" + body;
+  try{ await navigator.clipboard.writeText(txt); toast("Mail copié"); }
+  catch(err){ toast("Copie impossible ici"); }
+});
+
+renderChoices(); render();
+if(!profile().nom) openSettings(true);
+}
+</script>
+</body>
+</html>
