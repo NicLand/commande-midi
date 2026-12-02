@@ -1,16 +1,4 @@
 <!DOCTYPE html>
-<!--
-  Commande du midi — panier-repas Eurest (CNRS Pessac), livraison BBS
-  Version : changer le numéro dans <footer> (en bas du fichier) et ajouter une ligne ci-dessous à chaque mise en ligne.
-  1.6.1 (2026-12-02) suppression du sous-titre « Panier-repas… » dans l'en-tête
-  1.6.0 (2026-12-02) trois jours au choix, suppression des messages de délai, numéro de version
-  1.5.0 (2026-12-02) icônes minimalistes
-  1.4.0 (2026-12-02) carte Eurest : formule, garniture du jour, salade végétarienne, dessert
-  1.3.0 (2026-11-30) lien de rechargement ouvert dans le navigateur
-  1.2.0 (2026-11-30) lien « Recharger ma carte »
-  1.1.0 (2026-11-30) destinataire Compass et modèle de mail
-  1.0.0 (2026-11-30) première version
--->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -84,7 +72,6 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 .vars code{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:13px}
 .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .save{background:var(--leaf);color:#fff}
-footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);text-align:center}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .opt[aria-pressed=true] svg{animation:pop .25s ease-out}
@@ -95,7 +82,7 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-si
 <body>
 <header><div class="wrap">
   <div class="top"><h1>Commande du midi</h1><button class="ghost" id="toggleSettings" aria-expanded="false">Mes infos</button></div>
-  <p class="sub" id="hello" hidden></p>
+  <p class="sub" id="hello">Panier-repas Eurest, livré au BBS.</p>
   <a class="reload" href="https://www.e-chargement.com/compass/cnrstalence/" target="_blank" rel="noopener">Recharger ma carte <span aria-hidden="true">↗</span></a>
 </div></header>
 
@@ -144,8 +131,6 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-si
     <pre id="p-body"></pre>
   </div>
 </section>
-
-<footer>Commande du midi · version <span id="version">1.6.1</span> · 2 décembre 2026</footer>
 
 </div></main>
 
@@ -301,8 +286,7 @@ function render(){
   const send = $("send");
   send.href = missing.length ? "#" : href;
   send.setAttribute("aria-disabled", missing.length ? "true" : "false");
-  $("hello").textContent = p.nom ? "Bonjour " + p.nom.split(" ")[0] + ", que prenez-vous ?" : "";
-  $("hello").hidden = !p.nom;
+  $("hello").textContent = p.nom ? "Bonjour " + p.nom.split(" ")[0] + ", que prenez-vous ?" : "Panier-repas Eurest, livré au BBS.";
 }
 
 function toast(msg){
