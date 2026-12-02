@@ -15,12 +15,12 @@
 <style>
 /* VOICE: friendly, quick, one-thumb use at 11:45
    IDEA: a deli order ticket you tick and hand over
-   PICTURE: two big drawn choice cards (sandwich / salade), then the ticket
+   PICTURE: two big drawn formula cards (sandwich / grande salade), then the day's fillings, then the ticket
    COLOUR and TYPE: mustard field, ink black, leaf green + tomato accents; Archivo 800/400
    LAYOUT: single calm column, max 560px, big tap targets, send button sticky at bottom */
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#15130f);--ink:light-dark(#1d1b16,#f4efe3);--mute:light-dark(#6b6457,#a99f8c);
-  --mustard:#f2b705;--leaf:#2f8f46;--tomato:#e2412e;--crust:#c9772b;
+  --mustard:#f2b705;--leaf:#2f8f46;--tomato:#e2412e;
   --card:light-dark(#ffffff,#211e18);--line:light-dark(#e6dfcf,#3a352b);--paper:light-dark(#fffaf0,#1c1914)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -37,18 +37,28 @@ main{padding:22px max(5vw,16px) 120px}
 h2{font-size:20px;font-weight:800;margin:26px 0 10px}
 h2:first-child{margin-top:0}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.opt{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px 10px 14px;font:800 18px Archivo,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.choices.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px 10px 14px;font:800 18px Archivo,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;transition:transform .15s,border-color .15s,box-shadow .15s}
 .opt svg{width:100%;max-width:150px;height:auto}
 .opt small{font-weight:400;font-size:14px;color:var(--mute)}
-.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--mustard)}
-.opt:focus-visible,.ghost:focus-visible,.reload:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.three .opt{font-size:15px;min-height:60px;padding:8px 6px;border-radius:14px}
+.opt[aria-pressed=true],.pick[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--mustard)}
 .day{min-height:72px}
+.picks{display:grid;gap:8px}
+.pick{appearance:none;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 14px;font:600 16px Archivo,sans-serif;text-align:left;cursor:pointer}
+.pick::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.pick[aria-pressed=true]::before{border:6px solid var(--ink)}
+.pick .veg{margin-left:auto;font-size:13px;font-weight:600;color:var(--leaf)}
+.opt:focus-visible,.pick:focus-visible,.ghost:focus-visible,.reload:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+.empty{font-size:15px;color:var(--mute);border:2px dashed var(--line);border-radius:14px;padding:14px}
 textarea,input{width:100%;font:16px Archivo,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
 textarea{min-height:64px;resize:vertical}
 .ticket{background:var(--paper);border:2px dashed var(--line);border-radius:14px;padding:16px;font-size:15px}
 .ticket .k{color:var(--mute);font-size:13px}
 .ticket pre{white-space:pre-wrap;font:15px/1.5 Archivo,sans-serif;margin:8px 0 0;overflow-wrap:anywhere}
 .warn{background:light-dark(#fff1ee,#3a1d18);border-left:4px solid var(--tomato);padding:10px 12px;border-radius:8px;margin-bottom:12px;font-size:15px}
+.late{background:light-dark(#fff7dc,#33290f);border-left:4px solid var(--mustard);padding:10px 12px;border-radius:8px;margin-top:10px;font-size:15px}
 .bar{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px) max(12px,env(safe-area-inset-bottom))}
 .bar .wrap{display:flex;gap:10px}
 .btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;font:800 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;padding:0 16px}
@@ -58,23 +68,21 @@ textarea{min-height:64px;resize:vertical}
 #settings{display:none}
 #settings.open{display:block}
 label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
-.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
 .vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .vars code{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:13px}
 .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .save{background:var(--leaf);color:#fff}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){.opt{transition:none}}
 .opt[aria-pressed=true] svg{animation:pop .25s ease-out}
 @keyframes pop{50%{transform:scale(1.06)}}
-@media(prefers-reduced-motion:reduce){.opt[aria-pressed=true] svg{animation:none}}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}.opt[aria-pressed=true] svg{animation:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="top"><h1>Commande du midi</h1><button class="ghost" id="toggleSettings" aria-expanded="false">Mes infos</button></div>
-  <p class="sub" id="hello">Deux choix, un mail, c'est commandé.</p>
+  <p class="sub" id="hello">Panier-repas Eurest, livré au BBS.</p>
   <a class="reload" href="https://www.e-chargement.com/compass/cnrstalence/" target="_blank" rel="noopener">Recharger ma carte <span aria-hidden="true">↗</span></a>
 </div></header>
 
@@ -84,14 +92,13 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
   <h2>Mes infos</h2>
   <p class="hint">Enregistrées uniquement sur ce téléphone.</p>
   <label for="f-nom">Nom et prénom</label><input id="f-nom" autocomplete="name">
-  <label for="f-carte">Numéro de carte</label><input id="f-carte" inputmode="numeric" autocomplete="off">
+  <label for="f-carte">Numéro de carte (badge)</label><input id="f-carte" inputmode="numeric" autocomplete="off">
   <label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel">
   <label for="f-to">Envoyer à (adresse mail)</label><input id="f-to" type="email" inputmode="email" placeholder="e311001@compass-group.fr">
-  <p class="hint">Plusieurs adresses : séparez-les par une virgule.</p>
   <label for="f-subj">Objet du mail</label><input id="f-subj">
-  <label for="f-body">Texte du mail</label><textarea id="f-body" rows="10"></textarea>
+  <label for="f-body">Texte du mail</label><textarea id="f-body" rows="12"></textarea>
   <p class="hint">Variables remplacées automatiquement :</p>
-  <div class="vars"><code>{nom}</code><code>{carte}</code><code>{tel}</code><code>{repas}</code><code>{un_repas}</code><code>{jour}</code><code>{date}</code><code>{remarque}</code></div>
+  <div class="vars"><code>{nom}</code><code>{carte}</code><code>{tel}</code><code>{repas}</code><code>{garniture}</code><code>{dessert}</code><code>{jour}</code><code>{date}</code><code>{remarque}</code></div>
   <div class="row">
     <button class="btn save" id="save">Enregistrer</button>
     <button class="btn copy" id="resetTpl">Modèle par défaut</button>
@@ -99,14 +106,23 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 </section>
 
 <section id="order">
-  <h2>Quoi ?</h2>
+  <h2>Quelle formule ?</h2>
   <div class="choices" id="meals"></div>
+  <p class="hint" id="included"></p>
 
   <h2>Pour quand ?</h2>
   <div class="choices" id="days"></div>
+  <div id="late"></div>
+
+  <h2 id="garnTitle">Garniture</h2>
+  <div class="picks" id="garns"></div>
+
+  <h2>Dessert au choix</h2>
+  <div class="choices three" id="desserts"></div>
+  <p class="hint">Le dessert lacté est inclus en plus.</p>
 
   <h2><label for="f-rem" style="margin:0;font-size:20px;font-weight:800">Une précision ?</label></h2>
-  <textarea id="f-rem" placeholder="Facultatif — ex. sans tomate, poulet…"></textarea>
+  <textarea id="f-rem" placeholder="Facultatif — ex. sans tomate"></textarea>
 
   <h2>Aperçu du mail</h2>
   <div id="warn"></div>
@@ -129,15 +145,36 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 {
 const DEF_TO = "e311001@compass-group.fr";
 const DEF_SUBJ = "Commande formule {repas} – {date}";
-const DEF_BODY = "Bonjour,\n\nEst-il possible de commander une formule {repas} pour le {date} ?\n\n* Formule {repas}\n* carte : {carte}\n* tel : {tel}\n* Livraison au bâtiment BBS campus Carreire\n{remarque}\nBonne journée,\n\n{nom}";
+const DEF_BODY = "Bonjour,\n\nEst-il possible de commander une formule {repas} pour le {date} ?\n\n* Formule {repas} : {garniture}\n* Dessert : {dessert}\n* Carte : {carte}\n* Tél : {tel}\n* Livraison au bâtiment BBS campus Carreire\n{remarque}\nBonne journée,\n\n{nom}";
+const TPL = "_v3"; // nouvelle version du modèle de mail
 
 const SVG_SANDWICH = '<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="80" cy="90" rx="64" ry="6" fill="#000" opacity=".12"/><path d="M18 40 Q80 4 142 40 L142 46 L18 46Z" fill="#c9772b"/><path d="M30 30 Q80 10 130 30" stroke="#e8a55a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M14 48 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 v6 H14Z" fill="#3f9b4f"/><rect x="18" y="56" width="124" height="9" rx="4" fill="#e2412e"/><rect x="20" y="65" width="120" height="7" rx="3" fill="#f2b705"/><rect x="18" y="72" width="124" height="14" rx="7" fill="#b8662a"/></svg>';
 const SVG_SALADE = '<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="80" cy="92" rx="56" ry="6" fill="#000" opacity=".12"/><circle cx="50" cy="44" r="18" fill="#3f9b4f"/><circle cx="76" cy="34" r="20" fill="#2f8f46"/><circle cx="104" cy="42" r="18" fill="#57b265"/><circle cx="62" cy="48" r="9" fill="#e2412e"/><circle cx="96" cy="50" r="8" fill="#e2412e"/><circle cx="82" cy="52" r="6" fill="#f2b705"/><path d="M22 54 H138 Q134 92 80 92 Q26 92 22 54Z" fill="#f4efe3" stroke="#d8ccb2" stroke-width="2"/><path d="M34 62 H126" stroke="#2f8f46" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>';
 
+// Carte Eurest – Restaurant du CNRS Pessac (offre actualisée avril 2022). Clé = jour (1 = lundi … 5 = vendredi)
+const MENU = {
+  sandwich: {
+    1:["Jambon de pays, fromage","Saumon fumé, tomates, salade","Cantal, tomates, salade, beurre"],
+    2:["Jambon blanc, fromage","Poulet, crudités","Rosette, salade, beurre"],
+    3:["Jambon blanc, fromage","Thon, crudités","Dinde, concombre, fromage frais"],
+    4:["Jambon de pays, fromage","Saumon fumé, tomates, salade","Poulet, coleslaw, salade"],
+    5:["Jambon blanc, fromage","Thon, crudités","Cantal, tomates, salade, beurre"]
+  },
+  salade: {
+    1:["Jambon de pays, fromage","Saumon fumé, tomates, salade","Cantal, tomates, salade"],
+    2:["Jambon blanc, fromage","Poulet, crudités","Rosette, salade"],
+    3:["Jambon blanc, fromage","Thon, crudités","Dinde, concombre, fromage frais"],
+    4:["Jambon de pays, fromage","Saumon fumé, tomates, salade","Poulet, coleslaw, salade"],
+    5:["Jambon blanc, fromage","Thon, crudités","Cantal, tomates, salade"]
+  }
+};
+const VEG = "Salade végétarienne";
 const MEALS = [
-  {id:"sandwich", label:"Sandwich", un:"un sandwich", svg:SVG_SANDWICH},
-  {id:"salade", label:"Salade", un:"une salade", svg:SVG_SALADE}
+  {id:"sandwich", label:"Sandwich", repas:"sandwich", svg:SVG_SANDWICH, garn:"Quel sandwich ?"},
+  {id:"salade", label:"Grande salade", repas:"grande salade", svg:SVG_SALADE, garn:"Quelle salade ?"}
 ];
+const DESSERTS = ["Pâtisserie du jour","Compote","Fruit de saison"];
+const INCLUDED = "Inclus : 1 sandwich fromage, 1 dessert au choix, 1 dessert lacté, 1 eau plate 50 cl, couverts et serviette.";
 
 const $ = id => document.getElementById(id);
 const store = {
@@ -145,53 +182,101 @@ const store = {
   set(k, v){ try{ localStorage.setItem("cmd_"+k, v); }catch(e){} }
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-const state = { meal: store.get("meal", ""), day: "today" };
-
-function dateFor(which){
-  const d = new Date(); if(which === "tomorrow") d.setDate(d.getDate()+1);
-  return d;
-}
 const fmtLong = d => d.toLocaleDateString("fr-FR",{weekday:"long", day:"numeric", month:"long"});
 const fmtShort = d => d.toLocaleDateString("fr-FR",{weekday:"short", day:"numeric", month:"short"});
+const isWorkday = d => d.getDay() >= 1 && d.getDay() <= 5;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Deux jours proposés : aujourd'hui (si jour ouvré) puis le(s) prochain(s) jour(s) ouvré(s)
+function dayOptions(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const out = []; let d = new Date(today);
+  while(out.length < 2){
+    if(isWorkday(d)){
+      const diff = Math.round((d - today) / 864e5);
+      out.push({date:new Date(d), label: diff === 0 ? "Aujourd'hui" : diff === 1 ? "Demain" : cap(d.toLocaleDateString("fr-FR",{weekday:"long"}))});
+    }
+    d = addDays(d, 1);
+  }
+  return out;
+}
+// Pré-commande la veille (jour ouvré précédent) avant 15h30
+function deadline(date){
+  let p = addDays(date, -1); while(!isWorkday(p)) p = addDays(p, -1);
+  p.setHours(15,30,0,0); return p;
+}
+
+const DAYS = dayOptions();
+const state = {
+  meal: store.get("meal", ""),
+  day: Math.max(0, DAYS.findIndex(o => new Date() < deadline(o.date))),
+  garn: "",
+  dessert: store.get("dessert", "")
+};
+if(DAYS.every(o => new Date() >= deadline(o.date))) state.day = DAYS.length - 1;
+
+function garnList(){
+  if(!state.meal) return [];
+  const list = MENU[state.meal][DAYS[state.day].date.getDay()] || [];
+  return state.meal === "salade" ? [...list, VEG] : list;
+}
 
 function renderChoices(){
   $("meals").innerHTML = MEALS.map(m =>
     `<button class="opt" data-meal="${m.id}" aria-pressed="${state.meal===m.id}">${m.svg}<span>${m.label}</span></button>`).join("");
-  const days = [["today","Aujourd'hui"],["tomorrow","Demain"]];
-  $("days").innerHTML = days.map(([id,lab]) =>
-    `<button class="opt day" data-day="${id}" aria-pressed="${state.day===id}"><span>${lab}</span><small>${esc(fmtShort(dateFor(id)))}</small></button>`).join("");
+  $("included").textContent = INCLUDED;
+  $("days").innerHTML = DAYS.map((o,i) =>
+    `<button class="opt day" data-day="${i}" aria-pressed="${state.day===i}"><span>${esc(o.label)}</span><small>${esc(fmtShort(o.date))}</small></button>`).join("");
+
+  const dl = deadline(DAYS[state.day].date);
+  $("late").innerHTML = new Date() >= dl
+    ? `<div class="late">Délai dépassé : la pré-commande se fait avant 15h30 la veille (${esc(fmtLong(dl))}). Vous pouvez quand même envoyer le mail.</div>`
+    : `<p class="hint">À commander avant ${esc(fmtLong(dl))}, 15h30.</p>`;
+
+  const meal = MEALS.find(m => m.id === state.meal);
+  $("garnTitle").textContent = meal ? meal.garn : "Garniture";
+  const list = garnList();
+  if(!list.includes(state.garn)) state.garn = "";
+  $("garns").innerHTML = list.length
+    ? list.map(g => `<button class="pick" data-garn="${esc(g)}" aria-pressed="${state.garn===g}"><span>${esc(g)}</span>${g===VEG?'<span class="veg">Végé</span>':''}</button>`).join("")
+    : `<div class="empty">Choisissez d'abord sandwich ou grande salade.</div>`;
+
+  $("desserts").innerHTML = DESSERTS.map(d =>
+    `<button class="opt" data-dessert="${esc(d)}" aria-pressed="${state.dessert===d}">${esc(d)}</button>`).join("");
 }
 
 function profile(){
   return {
     nom: store.get("nom",""), carte: store.get("carte",""), tel: store.get("tel",""),
-    to: store.get("to", DEF_TO), subj: store.get("subj_v2", DEF_SUBJ), body: store.get("body_v2", DEF_BODY)
+    to: store.get("to", DEF_TO), subj: store.get("subj"+TPL, DEF_SUBJ), body: store.get("body"+TPL, DEF_BODY)
   };
 }
-
-function fill(tpl, vars){
-  return tpl.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
-}
+const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 
 function build(){
   const p = profile();
   const meal = MEALS.find(m => m.id === state.meal);
+  const day = DAYS[state.day];
   const rem = $("f-rem").value.trim();
   const vars = {
     nom: p.nom || "…", carte: p.carte || "…", tel: p.tel || "…",
-    repas: meal ? meal.label.toLowerCase() : "…",
-    un_repas: meal ? meal.un : "…",
-    jour: state.day === "today" ? "aujourd'hui" : "demain",
-    date: fmtLong(dateFor(state.day)),
+    repas: meal ? meal.repas : "…",
+    un_repas: meal ? "une formule " + meal.repas : "…",
+    garniture: state.garn || "…",
+    dessert: state.dessert ? state.dessert.toLowerCase() : "…",
+    jour: day.label.toLowerCase(),
+    date: fmtLong(day.date),
     remarque: rem ? "* Remarque : " + rem + "\n" : ""
   };
   const subject = fill(p.subj, vars);
   const body = fill(p.body, vars).replace(/\n{3,}/g, "\n\n").trim();
   const missing = [];
-  if(!meal) missing.push("choisissez sandwich ou salade");
+  if(!meal) missing.push("choisissez la formule");
+  else if(!state.garn) missing.push("choisissez la garniture");
+  if(!state.dessert) missing.push("choisissez le dessert");
   if(!p.nom || !p.carte || !p.tel) missing.push("complétez « Mes infos » (nom, carte, téléphone)");
-  if(!p.to) missing.push("indiquez l'adresse mail du destinataire dans « Mes infos »");
+  if(!p.to) missing.push("indiquez l'adresse du destinataire dans « Mes infos »");
   return {p, subject, body, missing};
 }
 
@@ -206,7 +291,7 @@ function render(){
   const send = $("send");
   send.href = missing.length ? "#" : href;
   send.setAttribute("aria-disabled", missing.length ? "true" : "false");
-  $("hello").textContent = p.nom ? "Bonjour " + p.nom.split(" ")[0] + ", que prenez-vous ?" : "Deux choix, un mail, c'est commandé.";
+  $("hello").textContent = p.nom ? "Bonjour " + p.nom.split(" ")[0] + ", que prenez-vous ?" : "Panier-repas Eurest, livré au BBS.";
 }
 
 function toast(msg){
@@ -234,33 +319,22 @@ document.addEventListener("click", e => {
   const m = e.target.closest("[data-meal]");
   if(m){ state.meal = m.dataset.meal; store.set("meal", state.meal); renderChoices(); render(); return; }
   const d = e.target.closest("[data-day]");
-  if(d){ state.day = d.dataset.day; renderChoices(); render(); }
+  if(d){ state.day = +d.dataset.day; renderChoices(); render(); return; }
+  const g = e.target.closest("[data-garn]");
+  if(g){ state.garn = g.dataset.garn; renderChoices(); render(); return; }
+  const s = e.target.closest("[data-dessert]");
+  if(s){ state.dessert = s.dataset.dessert; store.set("dessert", state.dessert); renderChoices(); render(); }
 });
 
 $("toggleSettings").addEventListener("click", () => openSettings(!$("settings").classList.contains("open")));
 $("save").addEventListener("click", () => {
   store.set("nom", $("f-nom").value.trim()); store.set("carte", $("f-carte").value.trim());
   store.set("tel", $("f-tel").value.trim()); store.set("to", $("f-to").value.trim() || DEF_TO);
-  store.set("subj_v2", $("f-subj").value || DEF_SUBJ); store.set("body_v2", $("f-body").value || DEF_BODY);
+  store.set("subj"+TPL, $("f-subj").value || DEF_SUBJ); store.set("body"+TPL, $("f-body").value || DEF_BODY);
   openSettings(false); render(); toast("Infos enregistrées");
 });
 $("resetTpl").addEventListener("click", () => { $("f-subj").value = DEF_SUBJ; $("f-body").value = DEF_BODY; toast("Modèle par défaut remis — pensez à enregistrer"); });
 $("f-rem").addEventListener("input", render);
-// Lien de rechargement : en mode appli (écran d'accueil), forcer l'ouverture dans le vrai navigateur
-document.querySelector(".reload").addEventListener("click", e => {
-  const url = e.currentTarget.href;
-  const standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
-  if(!standalone) return; // dans le navigateur : nouvel onglet normal
-  const ua = navigator.userAgent;
-  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  const android = /Android/.test(ua);
-  if(ios){ e.preventDefault(); window.location.href = "x-safari-" + url; }
-  else if(android){
-    e.preventDefault();
-    const u = new URL(url);
-    window.location.href = "intent://" + u.host + u.pathname + u.search + "#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
-  }
-});
 $("send").addEventListener("click", e => {
   if($("send").getAttribute("aria-disabled") === "true"){ e.preventDefault(); return; }
   toast("Ouverture de votre appli Mail…");
@@ -270,6 +344,20 @@ $("copy").addEventListener("click", async () => {
   const txt = "À : " + p.to + "\nObjet : " + subject + "\n\n" + body;
   try{ await navigator.clipboard.writeText(txt); toast("Mail copié"); }
   catch(err){ toast("Copie impossible ici"); }
+});
+// Lien de rechargement : en mode appli (écran d'accueil), forcer l'ouverture dans le vrai navigateur
+document.querySelector(".reload").addEventListener("click", e => {
+  const url = e.currentTarget.href;
+  const standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  if(!standalone) return;
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if(ios){ e.preventDefault(); window.location.href = "x-safari-" + url; }
+  else if(/Android/.test(ua)){
+    e.preventDefault();
+    const u = new URL(url);
+    window.location.href = "intent://" + u.host + u.pathname + u.search + "#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+  }
 });
 
 renderChoices(); render();
