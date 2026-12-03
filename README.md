@@ -4,7 +4,7 @@ Petite application pour commander en quelques secondes un **panier-repas Eurest*
 
 Vous choisissez la formule, le jour, la garniture et le dessert. L'application prépare le mail de commande pour l'adresse Compass, et il ne vous reste qu'à appuyer sur **Envoyer**.
 
-👉 **Ouvrir l'application : https://nicland.github.io/NOM-DU-DEPOT/**
+👉 **Ouvrir l'application : https://nicland.github.io/commande-midi/**
 
 ---
 
